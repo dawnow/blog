@@ -96,8 +96,51 @@
     font-size: 1em;
 }
 
-.home .poetry {
-    padding: 10em 1em;
+// 首页题词：整块光学居中、块内左对齐；按内容宽度自然收缩，宽窄屏零折行
+.home {
+    min-height: 100vh;
+    min-height: 100svh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(var(--header-height) + 1em) 0 unquote("max(7em, 20vh)");
+    padding: calc(var(--header-height) + 1em) 0 unquote("max(7em, 20svh)");
+
+    .poetry {
+        width: fit-content;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 0 1em;
+        box-sizing: border-box;
+        text-align: left;
+        // 浅色采用《奥德赛》片尾字幕深靛蓝（对比度 8.99:1，AAA）
+        color: #1E429F;
+
+        p {
+            margin: 0.6em 0;
+            line-height: 1.75;
+            letter-spacing: 0.04em;
+
+            &:first-child {
+                margin-top: 0;
+            }
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+
+// 深色模式下同色相（223°）内敛提亮（对比度 4.79:1，AA），避免原色沉入暗底
+[data-theme="dark"] .home .poetry {
+    color: #6482CE;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .home .poetry {
+        color: #6482CE;
+    }
 }
 
 .menu-item {
