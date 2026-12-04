@@ -96,7 +96,9 @@
     font-size: 1em;
 }
 
-// 首页题词：整块光学居中、块内左对齐；按内容宽度自然收缩，宽窄屏零折行
+// 首页题词：整块严格视觉垂直居中、块内左对齐；按内容宽度自然收缩，宽窄屏零折行
+// 顶栏实高 68.1px，单行页脚文字顶边距底边 42.4px，相差 25.7px（1.43em），
+// 上下 padding 差 1.43em 抵消顶底高度差，使上下净留白 1:1 严格对称
 .home {
     min-height: 100vh;
     min-height: 100svh;
@@ -104,8 +106,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: calc(var(--header-height) + 1em) 0 unquote("max(7em, 20vh)");
-    padding: calc(var(--header-height) + 1em) 0 unquote("max(7em, 20svh)");
+    padding: 4.5em 0 3.07em;
 
     .poetry {
         width: fit-content;
@@ -118,15 +119,14 @@
         color: #1E429F;
 
         p {
-            margin: 0.6em 0;
-            line-height: 1.75;
+            margin: 0;
+            line-height: 1.8;
             letter-spacing: 0.04em;
 
-            &:first-child {
-                margin-top: 0;
-            }
-            &:last-child {
-                margin-bottom: 0;
+            // 「化作無數個太陽系」与「可也只是一瞬」后留轻微节间停顿（2 / 6 / 3 三节）
+            &:nth-child(2),
+            &:nth-child(8) {
+                margin-bottom: 0.75em;
             }
         }
     }

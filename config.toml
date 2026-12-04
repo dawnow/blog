@@ -1298,7 +1298,7 @@ uglyURLs = false
     displayPoweredBy = false
 
     # 是否显示站点的版权信息
-    displaySiteCopyright = true
+    displaySiteCopyright = false
 
     # 自定义页脚（支持 Markdown）
     # customFooter = "A free-thinking liberal"
