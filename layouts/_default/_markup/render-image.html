@@ -23,4 +23,4 @@
        medium-zoom 打开图片时会把 <img> 克隆到 body 下再做 transform 动画，这两项会让克隆体
        延后首次绘制，iOS 上就是「点开先空白一帧」。368b307 验证过去掉后不再闪，故永久不加。
        width/height 只参与布局计算、不影响绘制时机，可以安全保留。 */ -}}
-<img src="{{ $src | safeURL }}"{{ with $dims }} width="{{ index . 0 }}" height="{{ index . 1 }}"{{ end }} alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} />
+<img src="{{ $src | safeURL }}"{{ if eq .Ordinal 0 }} fetchpriority="high"{{ end }}{{ with $dims }} width="{{ index . 0 }}" height="{{ index . 1 }}"{{ end }} alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} />

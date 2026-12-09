@@ -3,6 +3,7 @@
        - 非首页（文章/近况/关于）再预加载正文拉丁主力字体 Amstelvar */ -}}
 <link rel="preload" href="{{ "fonts/GenRyuMin2TC-R-s0.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/lato-latin-700-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/glyph-correction.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- if not .IsHome }}
 <link rel="preload" href="{{ "fonts/Amstelvar-Roman-VF.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- end }}

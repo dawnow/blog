@@ -28,6 +28,8 @@
     <!-- CSS -->
     {{- partial "style.html" . }}
 
+    {{ partial "custom/head.html" . }}
+
     <!-- JavaScript -->
     {{ if ne .Kind "404" }}
         {{ if .Scratch.Get "fedishare_page" }}
@@ -121,6 +123,4 @@
     {{ if and .Site.Params.yandexMetrikaId (eq hugo.Environment "production") }}
         {{ partial "third-party/yandex-metrika.html" . }}
     {{- end }}
-
-    {{ partial "custom/head.html" . }}
 </head>
