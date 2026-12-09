@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""生成 Amstelvar 的「钉轴 + 拉丁子集」版本，写入 static/fonts/。
+"""生成 Amstelvar Italic 的「钉轴 + 拉丁子集」版本，写入 static/fonts/。
 
-为什么需要：Amstelvar 是 12 轴的可变字体，Roman 697 KB / Italic 713 KB，
+为什么需要：Amstelvar 是 12 轴的可变字体，Italic 原包约 713 KB，
 而站点只用到其中四个轴，其中三个还是固定值（见 assets/scss/custom/_custom.scss）：
 
     wdth 90 · opsz 40 · YTLC 460        ← 固定，永远不变
-    wght 100–900                        ← 保留成可变轴，正文字重和 <strong> 都用它
+    wght 100–900                        ← 保留成可变轴，斜体用 wght 280 匹配一點明體灰度
 
 其余九个轴（GRAD/XTRA/XOPQ/YOPQ/YTUC/YTAS/YTDE/YTFI）站点从没设置过，永远停在
 默认值，却要跟着文件一起下载。把它们连同另外三个固定轴一起烘进轮廓，
-再按拉丁常用字符子集化，697 KB -> 约 110 KB，字形观感不变。
+再按拉丁常用字符子集化，713 KB -> 约 53 KB，字形观感不变。
 
 用法：
     python scripts/subset-amstelvar.py           # 重新生成 static/fonts/
     python scripts/subset-amstelvar.py --check   # 只检查现有文件覆盖了哪些字符
 
 源字体在 fonts-src/，是上游完整 VF，不参与部署。这个脚本不像
-subset-genryu.py 那样每次构建都跑：拉丁字符集是稳定的，生成一次提交进仓库即可。
+subset-iming.py 那样每次构建都跑：拉丁字符集是稳定的，生成一次提交进仓库即可。
 只有改动下面 PINS / LATIN 里的内容，或者要升级上游字体时才需要重跑。
 """
 
@@ -60,7 +60,6 @@ SYMBOLS = set("≥≤≠±×÷≈∆π°‰′″")
 LATIN |= {ord(c) for c in SYMBOLS}
 
 FILES = (
-    ("Amstelvar-Roman-VF.woff2", "Amstelvar-Roman-VF.woff2"),
     ("Amstelvar-Italic-VF.woff2", "Amstelvar-Italic-VF.woff2"),
 )
 

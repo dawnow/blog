@@ -988,11 +988,11 @@ uglyURLs = false
     # 菜单栏
     fontFamilyMenu = ""
     # 文章标题、文章副标题、列表标题、列表的年份和月份标题、相关文章标题、文章上下篇标题、表格的表头、定义列表中的术语
-    fontFamilyTitle = "'Amstelvar', 'GenRyuMinTC', serif"
+    fontFamilyTitle = "'I.MingCP', serif"
     # 分节标题、目录标题
-    fontFamilyHeadings = "'Amstelvar', 'GenRyuMinTC', serif"
+    fontFamilyHeadings = "'I.MingCP', serif"
     # 代码、上标、文章元信息、文章更新徽章、文章的 Git 版本信息、极简页脚、不蒜子站点浏览计数
-    fontFamilyCode = "'Source Code Pro', 'GenRyuMinTC', monospace"
+    fontFamilyCode = "'Source Code Pro', 'I.MingCP', monospace"
     # 引用
     fontFamilyQuote = ""
     # 文章目录
@@ -1002,7 +1002,7 @@ uglyURLs = false
     # 页脚
     fontFamilyFooter = "'Source Code Pro', monospace"
     # 主体
-    fontFamilyBody = "'Amstelvar', 'GenRyuMinTC', serif"
+    fontFamilyBody = "'I.MingCP', serif"
 
     # 网络字体链接
     fontsLink = ""

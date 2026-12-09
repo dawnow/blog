@@ -1,4 +1,4 @@
-// 跨平台调用 scripts/subset-genryu.py。
+// 跨平台调用 scripts/subset-iming.py。
 // 找不到带 fontTools + brotli 的 Python 时只警告、不失败：
 // 部署会沿用 static/fonts 里已提交的子集，站点照常上线。
 import { spawnSync } from "node:child_process";
@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const script = path.join(here, "subset-genryu.py");
+const script = path.join(here, "subset-iming.py");
 const args = process.argv.slice(2);
 const checkOnly = args.includes("--check");
 

@@ -19,13 +19,7 @@
 }
 
 .list-title, .term-title, .list-year, .list-month, [data-type="about"] .post-title, .now-index .post-title {
-    font-family: 'glyph-correction', 'Cinzel Decorative', 'GenRyuMinTC', serif;
-}
-
-// 文章标题用 600：源流明体（仅 400/700）仍命中 Bold 700，
-// 连续可变轴的 Amstelvar 则从偏厚重的 700 收细到 600，与列表页英文气质更统一。
-.post-title {
-    font-weight: 600;
+    font-family: 'glyph-correction', 'Cinzel Decorative', 'I.MingCP', serif;
 }
 // Now 页顶部的说明：顶部细线 + 小字，像书里的「凡例」。
 // 不用盒子——全站只有一个圆角矩形会显得像插入的 UI 组件。
@@ -132,8 +126,6 @@
         padding: 0 1em;
         box-sizing: border-box;
         text-align: left;
-        // 浅色采用《奥德赛》片尾字幕深靛蓝（对比度 8.99:1，AAA）
-        color: #1E429F;
 
         p {
             margin: 0;
@@ -146,17 +138,6 @@
                 margin-bottom: 0.75em;
             }
         }
-    }
-}
-
-// 深色模式下同色相（223°）内敛提亮（对比度 4.79:1，AA），避免原色沉入暗底
-[data-theme="dark"] .home .poetry {
-    color: #6482CE;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) .home .poetry {
-        color: #6482CE;
     }
 }
 
@@ -217,11 +198,11 @@
     flex-direction: column-reverse;
 }
 
-// https://github.com/ButTaiwan/genryu-font
-// GenRyuMinTC 的 Regular 分片与 Bold 子集 @font-face 由 scripts/subset-genryu.py 生成
-@import "genryu-faces";
+// https://github.com/ichitenfont/I.Ming
+// 一點明體（I.MingCP）的 6 片频次子集 @font-face 由 scripts/subset-iming.py 生成
+@import "iming-faces";
 
-// 正文拉丁的三根轴：宽度、光学尺寸、大写高度。
+// 斜体拉丁的三根轴：宽度、光学尺寸、大写高度。
 // 这三个值和 scripts/subset-amstelvar.py 里的 PINS 必须保持一致——该脚本已经把它们
 // 烘进字体轮廓，且构建时会为全部 woff2 加内容哈希，所以这里的声明对现在的字体文件是空转。
 // 保留它作为直观的参数记录：想改观感时改这里 + 重跑 subset-amstelvar.py 即可。
@@ -229,13 +210,6 @@
     --text-wdth: 90;
     --text-opsz: 40;
     --text-YTLC: 460;
-}
-
-body {
-    font-variation-settings:
-        'wdth' var(--text-wdth),
-        'opsz' var(--text-opsz),
-        'YTLC' var(--text-YTLC);
 }
 
 // Lato 自托管（原 Google Fonts），走自家域名
@@ -247,22 +221,12 @@ body {
     font-style: normal;
 }
 
-// Amstelvar 自托管（TypeNetwork），正文拉丁字形用
+// Amstelvar Italic 自托管（TypeNetwork），仅用于拉丁斜体
 // https://github.com/TypeNetwork/Amstelvar
 //
 // 这里的文件不是上游的完整 12 轴 VF，而是 scripts/subset-amstelvar.py 生成的
-// 「固定轴 + 拉丁子集」版本：697 KB -> 58 KB。只保留 wght 一个可变轴，所以下面的
-// font-weight: 100 900 照常生效（正文 400、<strong> 700 都在用）。
-// 上游完整 VF 留在 fonts-src/，要重新生成或升级字体就改那个脚本再跑一次。
-@font-face {
-    font-family: 'Amstelvar';
-    font-display: swap;
-    src: url('#{$baseRelURL}/fonts/Amstelvar-Roman-VF.woff2') format('woff2-variations'),
-         url('#{$baseRelURL}/fonts/Amstelvar-Roman-VF.woff2') format('woff2');
-    font-weight: 100 900;
-    font-stretch: 50% 125%;
-    font-style: normal;
-}
+// 「固定轴 + 拉丁子集」版本：713 KB -> 53 KB。只保留 wght 一个可变轴，
+// 配合 wght 280 匹配一點明體的清瘦灰度。
 @font-face {
     font-family: 'Amstelvar';
     font-display: swap;
@@ -271,6 +235,16 @@ body {
     font-weight: 100 900;
     font-stretch: 50% 125%;
     font-style: italic;
+}
+
+// 一點明體不提供真斜體，斜體交由 Amstelvar Italic（wght 280 匹配一點明體清瘦灰度）
+em, i {
+    font-family: 'glyph-correction', 'Amstelvar', 'I.MingCP', serif;
+    font-variation-settings:
+        'wdth' var(--text-wdth),
+        'opsz' var(--text-opsz),
+        'YTLC' var(--text-YTLC),
+        'wght' 280;
 }
 
 // Source Code Pro / Cinzel Decorative 自托管（原 Google Fonts），走自家域名
@@ -355,12 +329,18 @@ blockquote.quote {
         p {
             line-height: 1.618;
             text-align: left;
-            font-family: 'Amstelvar', 'GenRyuMinTC', serif;
+            font-family: 'I.MingCP', serif;
             font-variation-settings: normal;
         }
     }
     &.italic {
         p {
+            font-family: 'glyph-correction', 'Amstelvar', 'I.MingCP', serif;
+            font-variation-settings:
+                'wdth' var(--text-wdth),
+                'opsz' var(--text-opsz),
+                'YTLC' var(--text-YTLC),
+                'wght' 280;
             font-style: italic;
         }
     }
