@@ -3,10 +3,11 @@
         <div class="main-inner">
 
             {{/* 顶部：正文，脱离 .list 影响，保留列表样式 */}}
-            <article class="content post h-entry now-index" data-type="now">
+            {{- $attrs := partial "utils/data-attributes.html" . -}}
+            <article class="content post h-entry now-index" data-type="now"{{- with $attrs.align }} data-align="{{ . }}"{{ end }}>
                 <h1 class="post-title p-name">{{ .Title }}</h1>
                 <div class="post-body e-content">
-                    {{ .Content }}
+                    {{ partial "utils/content.html" . }}
                 </div>
             </article>
 

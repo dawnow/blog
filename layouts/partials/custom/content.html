@@ -1,0 +1,32 @@
+{{- $page := index . "$" -}}
+{{- $Content := .Content -}}
+{{- if eq $page.Section "now" -}}
+    {{- /* Now 页支持「单回车 = 同一事件内另起缩进段，空一行 = 新事件」：
+           先用非贪婪 (?s)<p>.*?</p> 逐个匹配完整 <p>（绝不跨 </p>），
+           仅对内部含换行符的 <p> 按 \n 拆成首段 <p> + 续段 <p class="now-cont">。 */ -}}
+    {{- range (findRE `(?s)<p>.*?</p>` $Content) -}}
+        {{- if strings.Contains . "\n" -}}
+            {{- $inner := strings.TrimPrefix "<p>" (strings.TrimSuffix "</p>" .) -}}
+            {{- $lines := split $inner "\n" -}}
+            {{- $parts := slice -}}
+            {{- range $lines -}}
+                {{- $trimmed := strings.TrimSpace . -}}
+                {{- if ne $trimmed "" -}}
+                    {{- if eq (len $parts) 0 -}}
+                        {{- $parts = $parts | append (printf "<p>%s</p>" $trimmed) -}}
+                    {{- else -}}
+                        {{- $parts = $parts | append (printf `<p class="now-cont">%s</p>` $trimmed) -}}
+                    {{- end -}}
+                {{- end -}}
+            {{- end -}}
+            {{- if gt (len $parts) 0 -}}
+                {{- $Content = replace $Content . (delimit $parts "") 1 -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+    {{- /* 仅在整段纯粹是日期或独立图片时才标记类名（避免 CSS :only-child 忽略文本节点而误伤行内加粗/行内配图） */ -}}
+    {{- $Content = $Content | replaceRE `<p><strong>([^<]+)</strong></p>` `<p class="now-date"><strong>$1</strong></p>` -}}
+    {{- $Content = $Content | replaceRE `<p>(\s*<img\b[^>]*>(?:<span class="caption">[^<]*</span>)?\s*)</p>` `<p class="now-img">$1</p>` -}}
+    {{- $Content = $Content | replaceRE `<p class="now-cont">(\s*<img\b[^>]*>(?:<span class="caption">[^<]*</span>)?\s*)</p>` `<p class="now-cont now-img">$1</p>` -}}
+{{- end -}}
+{{- $Content | safeHTML -}}

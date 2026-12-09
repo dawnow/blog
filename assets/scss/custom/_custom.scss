@@ -47,6 +47,7 @@
 [data-type='now'] .post-body .now-pin > p {
     margin: 0;
     line-height: inherit;
+    text-indent: 0;
 }
 
 [data-type='now'] .post-body .now-pin > p + p {
@@ -64,13 +65,29 @@
     height: auto;
 }
 
-// Now 页：一条即一段，用间距而不是列表来表达条目边界
+// Now 页：空行分隔不同事件（margin: 1.5em），单回车紧挨换行表示同一事件内的自然分段（首行缩进 2em）
 [data-type='now'] .post-body p {
+    text-indent: 2em;
     margin: 1.5em 0;
 }
 
-// 日期那一段只有 <strong>，单独给更大的上边距，形成「日期 > 条目」的层次
-[data-type='now'] .post-body p:has(> strong:only-child) {
+// 同一事件内的连续段落：消除上下间距，仅靠首行缩进 2em 分段（与 posts 的 indent 模式一致）
+[data-type='now'] .post-body p:has(+ p.now-cont) {
+    margin-bottom: 0;
+}
+
+[data-type='now'] .post-body p.now-cont {
+    margin-top: 0;
+}
+
+// 独立图片段不缩进，避免居中图片被右推 2em
+[data-type='now'] .post-body p.now-img {
+    text-indent: 0;
+}
+
+// 日期那一段纯粹只有 <strong>，顶格不缩进，并给更大的上边距，形成「日期 > 条目」的层次
+[data-type='now'] .post-body p.now-date {
+    text-indent: 0;
     margin: 3.2em 0 0.35em;
 }
 
