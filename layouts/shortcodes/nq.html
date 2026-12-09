@@ -1,0 +1,20 @@
+{{- /* Now 页轻量引用（灰度区分，不破坏单回车续段与首行缩进）。
+       输出行内 <span class="now-quote">，按行拆包并用 \n 连接，
+       以便 layouts/partials/custom/content.html 将每行自然拆成 <p> / <p class="now-cont">。 */ -}}
+{{- $page := .Page -}}
+{{- $raw := strings.TrimSpace (replace (replace .Inner "\r\n" "\n") "\r" "\n") -}}
+{{- if ne $raw "" -}}
+    {{- $out := slice -}}
+    {{- range (split $raw "\n") -}}
+        {{- $line := strings.TrimSpace . -}}
+        {{- if ne $line "" -}}
+            {{- $rendered := $line | $page.RenderString (dict "display" "inline") -}}
+            {{- if eq (len $out) 0 -}}
+                {{- $out = $out | append (printf `<span class="now-quote">%s</span>` $rendered) -}}
+            {{- else -}}
+                {{- $out = $out | append (printf `<span class="now-quote now-quote-cont">%s</span>` $rendered) -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+    {{- delimit $out "\n" | safeHTML -}}
+{{- end -}}

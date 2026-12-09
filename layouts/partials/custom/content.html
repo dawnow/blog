@@ -24,6 +24,9 @@
             {{- end -}}
         {{- end -}}
     {{- end -}}
+    {{- /* 独立成段的 {{< nq >}} 会被 Goldmark 跳过 <p> 包裹，在此补齐 <p> / <p class="now-cont"> */ -}}
+    {{- $Content = $Content | replaceRE `(?m)^<span class="now-quote">([^\n]+)</span>$` `<p><span class="now-quote">$1</span></p>` -}}
+    {{- $Content = $Content | replaceRE `(?m)^<span class="now-quote now-quote-cont">([^\n]+)</span>$` `<p class="now-cont"><span class="now-quote">$1</span></p>` -}}
     {{- /* 仅在整段纯粹是日期或独立图片时才标记类名（避免 CSS :only-child 忽略文本节点而误伤行内加粗/行内配图） */ -}}
     {{- $Content = $Content | replaceRE `<p><strong>([^<]+)</strong></p>` `<p class="now-date"><strong>$1</strong></p>` -}}
     {{- $Content = $Content | replaceRE `<p>(\s*<img\b[^>]*>(?:<span class="caption">[^<]*</span>)?\s*)</p>` `<p class="now-img">$1</p>` -}}

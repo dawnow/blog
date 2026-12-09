@@ -85,6 +85,12 @@
     margin: 3.2em 0 0.35em;
 }
 
+// Now 页轻量引用（{{< nq >}}）：仅以与 .now-pin 一致的灰度区分，保留正文缩进、字号与续段节奏
+.now-quote {
+    color: var(--color-contrast-medium);
+    color: color-mix(in srgb, var(--color-contrast-medium) 80%, var(--color-contrast-high));
+}
+
 // Now 页的垂直节奏：两个栏目标题到各自内容的距离统一为 2em
 // （主题给 .post-body 的 margin-top 是 4em !important，这里只能同样用 !important 覆盖）
 .now-index .post-body {
