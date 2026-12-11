@@ -4,6 +4,7 @@ importScripts('/sw/workbox-sw.js');
 workbox.setConfig({ modulePathPrefix: '/sw/' });
 
 const CACHE_PREFIX = 'thethinningdark';
+const PAGES_CACHE = `${CACHE_PREFIX}-pages`;
 
 workbox.core.setCacheNameDetails({ prefix: CACHE_PREFIX });
 workbox.core.skipWaiting();
@@ -14,22 +15,22 @@ workbox.core.clientsClaim();
 workbox.precaching.precacheAndRoute(self.__WB_MANIFEST);
 workbox.precaching.cleanupOutdatedCaches();
 
-// 接管后清掉旧版本留下的缓存（旧前缀是 Dawner-*）
+// 接管后清掉旧版本留下的缓存（旧前缀 Dawner-*）以及上一版的页面 HTML 缓存（避免旧 HTML 请求已删除的旧哈希 CSS）
 self.addEventListener('activate', (event) => {
     event.waitUntil((async () => {
         const keys = await caches.keys();
         await Promise.all(
-            keys.filter((k) => !k.startsWith(CACHE_PREFIX)).map((k) => caches.delete(k))
+            keys.filter((k) => !k.startsWith(CACHE_PREFIX) || k === PAGES_CACHE).map((k) => caches.delete(k))
         );
     })());
 });
 
-// 页面导航：先网络（3 秒超时），失败回落缓存，再失败给离线页
+// 页面导航：先网络（6 秒超时，减少国内连 Netlify 稍慢时误回落旧缓存），失败回落缓存，再失败给离线页
 workbox.routing.registerRoute(
     ({ request }) => request.mode === 'navigate',
     new workbox.strategies.NetworkFirst({
-        cacheName: `${CACHE_PREFIX}-pages`,
-        networkTimeoutSeconds: 3,
+        cacheName: PAGES_CACHE,
+        networkTimeoutSeconds: 6,
         plugins: [
             new workbox.expiration.ExpirationPlugin({
                 maxEntries: 50,
