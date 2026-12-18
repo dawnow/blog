@@ -8,6 +8,12 @@ title: "Now"
 
 {{< /pin >}}
 
+**十二月十八日**
+
+在做一個新的 app。
+
+Obsidian 插件 [Five-Year Folio](https://community.obsidian.md/plugins/five-year-folio) 現在更新了 0.5.0 版本，快去試試吧！
+
 **十二月九日**
 
 目前我的 Obsidian 插件已經上線官方插件市場，名字叫 [Five-Year Folio](https://community.obsidian.md/plugins/five-year-folio)（五年日记板）。
