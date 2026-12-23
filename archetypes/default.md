@@ -1,10 +1,9 @@
 ---
-title: "{{ replace .Name "-" " " | title }}"
+title: ""
 date: {{ .Date }}
 tags: []
 slug: ""
-indent: 
+indent: false
 dropCap: 
 draft: true
 ---
-
