@@ -5,7 +5,7 @@
 <script src="{{ $src }}"></script>
 
 <script>
-    let imgNodes = document.querySelectorAll('div.post-body img');
+    let imgNodes = document.querySelectorAll('div.post-body img:not(.inline-emoji)');
     imgNodes = Array.from(imgNodes).filter(node => node.parentNode.tagName !== "A");
 
     mediumZoom(imgNodes, {

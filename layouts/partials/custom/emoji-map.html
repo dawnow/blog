@@ -1,0 +1,14 @@
+{{- $map := dict -}}
+{{- $allowed := slice ".png" ".gif" ".webp" ".svg" ".jpg" ".jpeg" -}}
+{{- if fileExists "static/emojis" -}}
+    {{- range os.ReadDir "static/emojis" -}}
+        {{- if not .IsDir -}}
+            {{- $rawExt := path.Ext .Name -}}
+            {{- if in $allowed (lower $rawExt) -}}
+                {{- $key := lower (strings.TrimSuffix $rawExt .Name) -}}
+                {{- $map = merge $map (dict $key .Name) -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- return $map -}}

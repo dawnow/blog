@@ -32,4 +32,47 @@
     {{- $Content = $Content | replaceRE `<p>(\s*<img\b[^>]*>(?:<span class="caption">[^<]*</span>)?\s*)</p>` `<p class="now-img">$1</p>` -}}
     {{- $Content = $Content | replaceRE `<p class="now-cont">(\s*<img\b[^>]*>(?:<span class="caption">[^<]*</span>)?\s*)</p>` `<p class="now-cont now-img">$1</p>` -}}
 {{- end -}}
+{{- /* 行内自定义 Slackmoji（如 :mcdonalds:）：扫描 static/emojis/，在 Hugo 内置 GitHub emoji 之后接手未匹配的短码 */ -}}
+{{- if strings.Contains $Content ":" -}}
+    {{- $emojiMap := partialCached "custom/emoji-map.html" "global" -}}
+    {{- if gt (len $emojiMap) 0 -}}
+        {{- $candidates := findRE `:[a-zA-Z0-9_-]+:` $Content | uniq -}}
+        {{- $matched := slice -}}
+        {{- range $candidates -}}
+            {{- $name := lower (strings.Trim . ":") -}}
+            {{- if isset $emojiMap $name -}}
+                {{- $matched = $matched | append . -}}
+            {{- end -}}
+        {{- end -}}
+        {{- if gt (len $matched) 0 -}}
+            {{- $protected := slice -}}
+            {{- $idx := 0 -}}
+            {{- range slice `(?s)<pre\b[^>]*>.*?</pre>` `(?s)<code\b[^>]*>.*?</code>` `<[^>]+>` -}}
+                {{- $pattern := . -}}
+                {{- range (findRE $pattern $Content | uniq) -}}
+                    {{- $tok := printf "@@EMJPROT_%d@@" $idx -}}
+                    {{- $protected = $protected | append (dict "token" $tok "raw" .) -}}
+                    {{- $Content = replace $Content . $tok -}}
+                    {{- $idx = add $idx 1 -}}
+                {{- end -}}
+            {{- end -}}
+            {{- range $matched -}}
+                {{- $name := lower (strings.Trim . ":") -}}
+                {{- $file := index $emojiMap $name -}}
+                {{- $cls := "inline-emoji" -}}
+                {{- if hasSuffix $name "-mono" -}}
+                    {{- $cls = "inline-emoji inline-emoji--mono" -}}
+                {{- end -}}
+                {{- $img := printf `<img class="%s" src="/emojis/%s" alt=":%s:" title=":%s:" decoding="async" />` $cls $file $name $name -}}
+                {{- $Content = replace $Content . $img -}}
+            {{- end -}}
+            {{- if gt (len $protected) 0 -}}
+                {{- range $i := seq (sub (len $protected) 1) -1 0 -}}
+                    {{- $item := index $protected $i -}}
+                    {{- $Content = replace $Content (index $item "token") (index $item "raw") -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
 {{- $Content | safeHTML -}}

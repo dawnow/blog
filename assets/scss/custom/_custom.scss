@@ -395,3 +395,32 @@ blockquote.quote-center {
         margin-top: -0.78em;
     }
 }
+
+// 行内自定义 Slackmoji（如 :mcdonalds:）
+// 覆盖主题 .post-body img / [data-indent="true"] 的块级居中、边框与高度规则
+.post-body img.inline-emoji,
+[data-indent='true'] .post-body p img.inline-emoji,
+.post-body > p:first-child img.inline-emoji,
+.post-body > p:last-child img.inline-emoji,
+img.inline-emoji {
+    display: inline-block;
+    height: 1.2em;
+    width: auto;
+    margin: 0 0.14em;
+    padding: 0;
+    border: none;
+    clear: none;
+    vertical-align: -0.22em;
+    line-height: 1;
+}
+
+// 暗色模式下避免彩色行内 Logo 过度压暗；纯黑单色标（文件名以 -mono 结尾）自动反色
+[data-theme='dark'] .post-body img.inline-emoji,
+[data-theme='dark'] img.inline-emoji {
+    filter: brightness(92%);
+}
+
+[data-theme='dark'] .post-body img.inline-emoji.inline-emoji--mono,
+[data-theme='dark'] img.inline-emoji.inline-emoji--mono {
+    filter: invert(1) brightness(92%);
+}
