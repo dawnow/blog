@@ -4,3 +4,13 @@ resources
 .DS_Store
 .hugo_build.lock
 *.bak
+
+# Syncthing metadata & temp files (keep sync-conflict files visible)
+.stfolder/
+.stignore
+.stversions/
+.syncthing.*
+~syncthing~*.tmp
+
+# Obsidian local vault settings
+.obsidian/

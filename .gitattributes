@@ -1,0 +1,18 @@
+# Unify text line endings to LF across Windows (Surface) and macOS (Mac mini)
+* text=auto eol=lf
+
+# Windows batch scripts require CRLF for cmd.exe compatibility
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets
+*.woff2 binary
+*.woff binary
+*.ttf binary
+*.xz binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
